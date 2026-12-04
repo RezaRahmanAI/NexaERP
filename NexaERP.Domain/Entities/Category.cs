@@ -1,6 +1,6 @@
 namespace NexaERP.Domain.Entities;
 
-public class Categories
+public class Category
 {
     public int Id { get; private set; }
     public string Name { get; private set; }
@@ -11,7 +11,7 @@ public class Categories
     
     
     // Constructor
-    public Categories(string name, string description)
+    public Category(string name, string description)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("Category name cannot be null or empty");
