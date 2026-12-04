@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="NexaERP.Api/NexaERP.Api.csproj" />
+  <Project Path="NexaERP.Application/NexaERP.Application.csproj" />
+  <Project Path="NexaERP.Domain/NexaERP.Domain.csproj" />
+  <Project Path="NexaERP.Infrastructure/NexaERP.Infrastructure.csproj" />
+</Solution>
