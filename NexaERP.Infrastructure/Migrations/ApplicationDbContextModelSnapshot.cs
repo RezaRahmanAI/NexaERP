@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206170730_InitialCreate";
+    public override string LastMigrationId => "20261207082007_AddProductTable";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -56,6 +56,54 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Categories");
+            });
+
+        modelBuilder.Entity("NexaERP.Domain.Entities.Product", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<int>("CategoryId")
+                    .HasColumnType("integer");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)");
+
+                b.Property<decimal>("Price")
+                    .HasColumnType("decimal(18, 2)");
+
+                b.Property<string>("Sku")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<decimal>("StockQuantity")
+                    .HasColumnType("decimal(18, 2)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CategoryId");
+
+                b.ToTable("Products");
+            });
+
+        modelBuilder.Entity("NexaERP.Domain.Entities.Product", b =>
+            {
+                b.HasOne("NexaERP.Domain.Entities.Category", "Category")
+                    .WithMany()
+                    .HasForeignKey("CategoryId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Category");
             });
 #pragma warning restore 612, 618
     }
