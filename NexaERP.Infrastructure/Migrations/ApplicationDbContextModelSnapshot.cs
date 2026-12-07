@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261207082007_AddProductTable";
+    public override string LastMigrationId => "20261207094150_AddUserTable";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -93,6 +93,34 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("CategoryId");
 
                 b.ToTable("Products");
+            });
+
+        modelBuilder.Entity("NexaERP.Domain.Entities.User", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("boolean");
+
+                b.Property<string>("PasswordHash")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Role")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<string>("Username")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.ToTable("Users");
             });
 
         modelBuilder.Entity("NexaERP.Domain.Entities.Product", b =>
