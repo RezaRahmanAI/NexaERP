@@ -5,7 +5,7 @@ namespace NexaERP.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class CategoriesController : Controller
+public class CategoriesController : ControllerBase
 {
     private readonly CategoryService _categoryService;
 
@@ -28,11 +28,5 @@ public class CategoriesController : Controller
         {
             return BadRequest(new { message = e.Message });
         }
-    }
-    
-    // GET
-    public IActionResult Index()
-    {
-        return View();
     }
 }
